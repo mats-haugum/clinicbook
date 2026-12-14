@@ -22,6 +22,26 @@ body {
 }
 
 /*
+  Consistent dropdown arrow for every single-choice <select>.
+  The native arrow is drawn inside the select's padding, so with px-4 it sat well in
+  from the right edge - further still on Windows Chrome - and its position differed per
+  browser. This replaces it with an SVG chevron placed 0.75rem from the right edge, and
+  reserves room for it with padding-right so long option text never runs underneath.
+  Deliberately unlayered: unlayered rules beat Tailwind's utilities layer, so the
+  padding-right here wins over px-3/px-4 on the individual selects.
+  [multiple] and [size] selects render as list boxes with no arrow, so they're skipped.
+*/
+select:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b7280' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem 1.25rem;
+  padding-right: 2.5rem;
+}
+
+/*
   iOS Safari fix for <input type="date">.
   Safari on iOS renders date inputs as a native control with a built-in minimum width
   and height, so they ignore w-full, overflow their grid column, and end up taller than
